@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <title>COCOONナビゲーター</title>
+        <link rel="stylesheet" href="css/style.css"/>
+        <link rel="icon" href="images/favicon.png" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="images/favicon.png">
+    </head>
+    <body>
+        <section id="scene-intro">
+            <video id="introVideo" class="full-video" autoplay muted playsinline>
+                <source src="images/cocoon-intro.mp4" type="video/mp4" />
+            </video>
+            <div id="tapHint">タップして進む</div>
+        </section>
+
+        <section id="scene-main" class="hidden">
+            <div class="main-bg"></div>
+            <div class="main-content">
+                <div class="main-title">
+                    <span class="hal-title">HAL東京</span>
+                    <span class="cocoon-title">COCOON navi</span>
+                </div>
+                <div class="main-date">
+                    <span id="main-date">0月0日 0曜日</span>
+                </div>
+                <div class="main-time">
+                    <span id="main-time">XX:XX</span>
+                </div>
+                <div class="main-countdown">
+                    授業開始まで<span id="main-countdown">XX:XX</span>
+                </div>
+                <div class="main-buttons">
+                    <button class="main-btn" id="btn-elevator">エレベーターの所要時間予想</button>
+                    <button class="main-btn" id="btn-route">教室までのルート案内</button>
+                    <button class="main-btn" id="btn-timetable">時間割</button>
+                    <button class="main-btn" id="btn-seat">座席表</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="scene-route" class="hidden">
+            <div class="route-bg"></div>
+            <div class="route-content">
+                <div class="route-title">教室までのルート案内</div>
+                <div class="route-buttons">
+                    <button class="route-btn" id="btn-mon">月曜日２０４室</button>
+                    <button class="route-btn" id="btn-tue">火曜日１９９室</button>
+                    <button class="route-btn" id="btn-wed">水曜日１９１室</button>
+                    <button class="route-btn" id="btn-thu">木曜日１９７室</button>
+                    <button class="route-btn" id="btn-fri">金曜日２９４室</button>
+                </div>
+                <button class="route-back-btn" id="btn-route-back">戻る</button>
+            </div>
+        </section>
+
+        <section id="scene-mon204" class="hidden">
+            <div class="mon204-bg"></div>
+            <div class="mon204-content">
+                <div class="mon204-title">月曜日２０４室<br><span class="mon204-sub">ルート案内</span></div>
+                <div class="mon204-flexbox">
+                  <div class="route-card">
+                    <div class="route-header">
+                      <span class="route-time">12:50分</span>
+                    </div>
+                    <div class="route-steps">
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/elevator.png" alt="電梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">2/F</div>
+                          <div class="route-desc">緑エレベーターに乗る</div>
+                        </div>
+                      </div>
+                      <div class="route-line green"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/stairs.png" alt="樓梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">21/F</div>
+                          <div class="route-desc">階段を使う → 右に行く</div>
+                        </div>
+                      </div>
+                      <div class="route-line"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/walk.png" alt="步行" /></div>
+                        <div class="route-info">
+                          <div class="route-label red">204室</div>
+                          <div class="route-desc">到着</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="route-back-btn" id="btn-mon204-back">戻る</button>
+                <button class="seat-btn" id="btn-mon204-seat">座席表</button>
+            </div>
+        </section>
+
+        <section id="scene-tue199" class="hidden">
+            <div class="mon204-bg"></div>
+            <div class="mon204-content">
+                <div class="mon204-title">火曜日１９９室<br><span class="mon204-sub">ルート案内</span></div>
+                <div class="mon204-flexbox">
+                  <div class="route-card">
+                    <div class="route-header">
+                      <span class="route-time">09:30分</span>
+                    </div>
+                    <div class="route-steps">
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/elevator.png" alt="電梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">2/F</div>
+                          <div class="route-desc">緑エレベーターに乗る</div>
+                        </div>
+                      </div>
+                      <div class="route-line green"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/stairs.png" alt="樓梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">18/F</div>
+                          <div class="route-desc">階段を使う → 左に行く</div>
+                        </div>
+                      </div>
+                      <div class="route-line"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/walk.png" alt="步行" /></div>
+                        <div class="route-info">
+                          <div class="route-label green">199室</div>
+                          <div class="route-desc">到着</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="route-back-btn" id="btn-tue199-back">戻る</button>
+                <button class="seat-btn" id="btn-tue199-seat">座席表</button>
+            </div>
+        </section>
+
+        <section id="scene-wed191" class="hidden">
+            <div class="mon204-bg"></div>
+            <div class="mon204-content">
+                <div class="mon204-title">水曜日１９１室<br><span class="mon204-sub">ルート案内</span></div>
+                <div class="mon204-flexbox">
+                  <div class="route-card">
+                    <div class="route-header">
+                      <span class="route-time">09:30分</span>
+                    </div>
+                    <div class="route-steps">
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/elevator.png" alt="電梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">2/F</div>
+                          <div class="route-desc">緑エレベーターに乗る</div>
+                        </div>
+                      </div>
+                      <div class="route-line green"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/stairs.png" alt="樓梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">18/F</div>
+                          <div class="route-desc">階段を使う → 右に行く</div>
+                        </div>
+                      </div>
+                      <div class="route-line"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/walk.png" alt="步行" /></div>
+                        <div class="route-info">
+                          <div class="route-label blue">191室</div>
+                          <div class="route-desc">到着</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="route-back-btn" id="btn-wed191-back">戻る</button>
+                <button class="seat-btn" id="btn-wed191-seat">座席表</button>
+            </div>
+        </section>
+
+        <section id="scene-thu197" class="hidden">
+            <div class="mon204-bg"></div>
+            <div class="mon204-content">
+                <div class="mon204-title">木曜日１９７室<br><span class="mon204-sub">ルート案内</span></div>
+                <div class="mon204-flexbox">
+                  <div class="route-card">
+                    <div class="route-header">
+                      <span class="route-time">09:30分</span>
+                    </div>
+                    <div class="route-steps">
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/elevator.png" alt="電梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">2/F</div>
+                          <div class="route-desc">緑エレベーターに乗る</div>
+                        </div>
+                      </div>
+                      <div class="route-line green"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/stairs.png" alt="樓梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">18/F</div>
+                          <div class="route-desc">階段を使う → 左に行く</div>
+                        </div>
+                      </div>
+                      <div class="route-line"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/walk.png" alt="步行" /></div>
+                        <div class="route-info">
+                          <div class="route-label green">197室</div>
+                          <div class="route-desc">到着</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="route-back-btn" id="btn-thu197-back">戻る</button>
+                <button class="seat-btn" id="btn-thu197-seat">座席表</button>
+            </div>
+        </section>
+
+        <section id="scene-fri294" class="hidden">
+            <div class="mon204-bg"></div>
+            <div class="mon204-content">
+                <div class="mon204-title">金曜日２９４室<br><span class="mon204-sub">ルート案内</span></div>
+                <div class="mon204-flexbox">
+                  <div class="route-card">
+                    <div class="route-header">
+                      <span class="route-time">14:30分</span>
+                    </div>
+                    <div class="route-steps">
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/elevator.png" alt="電梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">2/F</div>
+                          <div class="route-desc">緑エレベーターに乗る</div>
+                        </div>
+                      </div>
+                      <div class="route-line green"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/stairs.png" alt="樓梯" /></div>
+                        <div class="route-info">
+                          <div class="route-label">30/F</div>
+                          <div class="route-desc">階段を使う → 右に行く</div>
+                        </div>
+                      </div>
+                      <div class="route-line"></div>
+                      <div class="route-step">
+                        <div class="route-icon"><img src="images/walk.png" alt="步行" /></div>
+                        <div class="route-info">
+                          <div class="route-label red">294室</div>
+                          <div class="route-desc">到着</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="route-back-btn" id="btn-fri294-back">戻る</button>
+                <button class="seat-btn" id="btn-fri294-seat">座席表</button>
+            </div>
+        </section>
+
+        <section id="scene-seat" class="hidden">
+            <div class="seat-content">
+                <div class="seat-meta">PW11A124　・座席表・</div>
+                <div class="seat-table-wrapper">
+                  <img src="images/seating-plan-204.png" alt="204室座席表" class="seat-plan-img" />
+                  <img src="images/seating-plan-199.png" alt="199室座席表" class="seat-plan-img" />
+                  <img src="images/seating-plan-191.png" alt="191室座席表" class="seat-plan-img" />
+                  <img src="images/seating-plan-197.png" alt="197室座席表" class="seat-plan-img" />
+                  <img src="images/seating-plan-294.png" alt="294室座席表" class="seat-plan-img" />
+                </div>
+                <button class="route-back-btn" id="btn-seat-back">戻る</button>
+            </div>
+        </section>
+
+        <section id="scene-timetable" class="hidden">
+            <div class="timetable-content">
+                <div class="timetable-title">時間割</div>
+                <div class="timetable-img-wrapper">
+                  <img src="images/timetable.png" alt="時間割" class="timetable-img" />
+                </div>
+                <button class="route-back-btn" id="btn-timetable-back">戻る</button>
+            </div>
+        </section>
+
+
+        <script>
+        // 切換 intro -> main page
+        const introVideo = document.getElementById('introVideo');
+        const sceneIntro = document.getElementById('scene-intro');
+        const sceneMain = document.getElementById('scene-main');
+        const sceneRoute = document.getElementById('scene-route');
+        introVideo.addEventListener('ended', () => {
+            sceneIntro.classList.add('hidden');
+            sceneMain.classList.remove('hidden');
+        });
+
+        // 日期、時間、倒數功能
+        function updateDateTime() {
+            const now = new Date();
+            const days = ['日','月','火','水','木','金','土'];
+            const month = now.getMonth() + 1;
+            const date = now.getDate();
+            const dayIdx = now.getDay();
+            const day = days[dayIdx];
+            const hour = now.getHours().toString().padStart(2, '0');
+            const min = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('main-date').textContent = `${month}月${date}日 ${day}曜日`;
+            document.getElementById('main-time').textContent = `${hour}:${min}`;
+
+            // 根據星期決定上課時間
+            let classHour, classMin;
+            if (dayIdx === 1) { // Monday
+                classHour = 12;
+                classMin = 50;
+            } else if (dayIdx === 2 || dayIdx === 3 || dayIdx === 4) { // Tue/Wed/Thu
+                classHour = 9;
+                classMin = 30;
+            } else if (dayIdx === 5) { // Friday
+                classHour = 14;
+                classMin = 30;
+            } else { // Other days (default to next Monday 12:50)
+                // Set to next Monday
+                let classTime = new Date(now);
+                const daysToMonday = (8 - dayIdx) % 7;
+                classTime.setDate(classTime.getDate() + daysToMonday);
+                classTime.setHours(12, 50, 0, 0);
+                const diff = classTime - now;
+                const diffH = Math.floor(diff / (1000 * 60 * 60));
+                const diffM = Math.floor((diff / (1000 * 60)) % 60);
+                document.getElementById('main-countdown').textContent = `${diffH.toString().padStart(2,'0')}:${diffM.toString().padStart(2,'0')}`;
+                return;
+            }
+            // 一般情況
+            let classTime = new Date(now);
+            classTime.setHours(classHour, classMin, 0, 0);
+            if (now > classTime) {
+                classTime.setDate(classTime.getDate() + 1);
+            }
+            const diff = classTime - now;
+            const diffH = Math.floor(diff / (1000 * 60 * 60));
+            const diffM = Math.floor((diff / (1000 * 60)) % 60);
+            document.getElementById('main-countdown').textContent = `${diffH.toString().padStart(2,'0')}:${diffM.toString().padStart(2,'0')}`;
+        }
+        setInterval(updateDateTime, 1000);
+        // 初始呼叫
+        updateDateTime();
+
+        // 路線案內按鈕跳轉
+        document.getElementById('btn-route').addEventListener('click', () => {
+            sceneMain.classList.add('hidden');
+            sceneRoute.classList.remove('hidden');
+        });
+        // 路線案內「戻る」按鈕
+        document.getElementById('btn-route-back').addEventListener('click', () => {
+            sceneRoute.classList.add('hidden');
+            sceneMain.classList.remove('hidden');
+        });
+        // 月曜日２０４室按鈕跳轉
+        document.getElementById('btn-mon').addEventListener('click', () => {
+            sceneRoute.classList.add('hidden');
+            document.getElementById('scene-mon204').classList.remove('hidden');
+        });
+        // 月曜日２０４室「戻る」按鈕
+        document.getElementById('btn-mon204-back').addEventListener('click', () => {
+            document.getElementById('scene-mon204').classList.add('hidden');
+            sceneRoute.classList.remove('hidden');
+        });
+        // 火曜日１９９室按鈕跳轉
+        document.getElementById('btn-tue').addEventListener('click', () => {
+            sceneRoute.classList.add('hidden');
+            document.getElementById('scene-tue199').classList.remove('hidden');
+        });
+        document.getElementById('btn-tue199-back').addEventListener('click', () => {
+            document.getElementById('scene-tue199').classList.add('hidden');
+            sceneRoute.classList.remove('hidden');
+        });
+        // 水曜日１９１室按鈕跳轉
+        document.getElementById('btn-wed').addEventListener('click', () => {
+            sceneRoute.classList.add('hidden');
+            document.getElementById('scene-wed191').classList.remove('hidden');
+        });
+        document.getElementById('btn-wed191-back').addEventListener('click', () => {
+            document.getElementById('scene-wed191').classList.add('hidden');
+            sceneRoute.classList.remove('hidden');
+        });
+        // 木曜日１９７室按鈕跳轉
+        document.getElementById('btn-thu').addEventListener('click', () => {
+            sceneRoute.classList.add('hidden');
+            document.getElementById('scene-thu197').classList.remove('hidden');
+        });
+        document.getElementById('btn-thu197-back').addEventListener('click', () => {
+            document.getElementById('scene-thu197').classList.add('hidden');
+            sceneRoute.classList.remove('hidden');
+        });
+        // 金曜日２９４室按鈕跳轉
+        document.getElementById('btn-fri').addEventListener('click', () => {
+            sceneRoute.classList.add('hidden');
+            document.getElementById('scene-fri294').classList.remove('hidden');
+        });
+        document.getElementById('btn-fri294-back').addEventListener('click', () => {
+            document.getElementById('scene-fri294').classList.add('hidden');
+            sceneRoute.classList.remove('hidden');
+        });
+
+        // 座席表按鈕跳轉
+        let lastRoutePage = null;
+        [
+          ['btn-mon204-seat', 'scene-mon204'],
+          ['btn-tue199-seat', 'scene-tue199'],
+          ['btn-wed191-seat', 'scene-wed191'],
+          ['btn-thu197-seat', 'scene-thu197'],
+          ['btn-fri294-seat', 'scene-fri294']
+        ].forEach(([btnId, sceneId]) => {
+          const btn = document.getElementById(btnId);
+          if (btn) {
+            btn.addEventListener('click', () => {
+              document.getElementById(sceneId).classList.add('hidden');
+              document.getElementById('scene-seat').classList.remove('hidden');
+              lastRoutePage = sceneId;
+            });
+          }
+        });
+        document.getElementById('btn-seat-back').addEventListener('click', () => {
+          document.getElementById('scene-seat').classList.add('hidden');
+          if (lastRoutePage) {
+            document.getElementById(lastRoutePage).classList.remove('hidden');
+          }
+        });
+        document.getElementById('btn-seat').addEventListener('click', () => {
+            sceneMain.classList.add('hidden');
+            document.getElementById('scene-seat').classList.remove('hidden');
+            lastRoutePage = 'scene-main';
+        });
+
+        document.getElementById('btn-timetable').addEventListener('click', () => {
+            sceneMain.classList.add('hidden');
+            document.getElementById('scene-timetable').classList.remove('hidden');
+        });
+        document.getElementById('btn-timetable-back').addEventListener('click', () => {
+            document.getElementById('scene-timetable').classList.add('hidden');
+            sceneMain.classList.remove('hidden');
+        });
+        </script>
+    </body>
+</html>

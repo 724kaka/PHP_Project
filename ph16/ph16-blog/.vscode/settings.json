@@ -1,0 +1,16 @@
+{
+  "editor.tabSize": 4,
+  "editor.wordWrap": "off",
+  "editor.insertSpaces": true,
+  "editor.renderWhitespace": "all",
+  "editor.trimAutoWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "[php]": {
+    "editor.defaultFormatter": "bmewburn.vscode-intelephense-client"
+  },
+  "github.copilot.enable": {
+    "*": true
+  },
+  "editor.formatOnSave": true
+}

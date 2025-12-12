@@ -1,0 +1,67 @@
+<?php
+
+require_once './functions/student.php';
+
+session_start();
+
+if (!isset($_SESSION['studentNumber'])) {
+    header('Location: ./login.php');
+    exit;
+}
+
+$studentNumber = $_SESSION['studentNumber'];
+$student = getStudent($studentNumber);
+$year = $student['year'];
+
+if (isset($_POST['submit-button'])) {
+    $year = $_POST['year'];
+    $finalYear = $_POST['final-year'];
+    $failedSubjects = $_POST['failed-subjects'] ?? [];
+    $tuitionFee = getTuitionFee($year, $year === $finalYear, count($failedSubjects));
+
+    editStudent($studentNumber, $year, $tuitionFee);
+
+    header('Location: ./my-page.php');
+    exit;
+}
+
+?>
+<html>
+
+<body>
+    <h1>変更フォーム</h1>
+    <form action="./edit.php" method="POST">
+        <div>
+            学年:
+            <select name="year">
+                <option value="1" <?= $year === '1' ? 'selected' : '' ?>>1年</option>
+                <option value="2" <?= $year === '2' || empty($year) ? 'selected' : '' ?>>2年</option>
+                <option value="3" <?= $year === '3' ? 'selected' : '' ?>>3年</option>
+                <option value="4" <?= $year === '4' ? 'selected' : '' ?>>4年</option>
+            </select>
+        </div>
+        <div>
+            <input type="radio" name="final-year" value="2" checked>
+            2年制
+            <input type="radio" name="final-year" value="4">
+            4年制
+        </div>
+        <div>
+            科目留年:
+            <input type="checkbox" name="failed-subjects[]" value="PHP">
+            PHP
+            <input type="checkbox" name="failed-subjects[]" value="HTML">
+            HTML
+            <input type="checkbox" name="failed-subjects[]" value="WordPress">
+            WordPress
+        </div>
+        <div>
+            <input type="submit" value="変更する" name="submit-button">
+        </div>
+    </form>
+    <div>
+        <a href="./my-page.php">戻る</a>
+    </div>
+</body>
+
+</html>

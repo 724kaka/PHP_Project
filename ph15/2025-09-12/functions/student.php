@@ -1,0 +1,84 @@
+<?php
+
+// 学費を計算する関数を作成
+// 引数や返り値の型を指定する
+// int 整数 / float 浮動小数点 / bool 真偽値 / string 文字列
+function getTuitionFee(int $year, bool $isFinalYear, int $failedSubject): int
+{
+    $fee = 10000 * $year;
+
+    if ($isFinalYear) {
+        $fee += 5000;
+    }
+
+    $fee += 500 * $failedSubject;
+
+    return $fee;
+}
+
+function saveStudent(array $student): void
+{
+    // CSVファイルに書き込む
+    // append（追記）モードでファイルを開く
+    $file = fopen(__DIR__ . '/../students.csv', 'a');
+    // \nは改行コード。特殊な文字なので「"」で囲う
+    // fwrite($file, "{$studentNumber},{$password}\n");
+    fputcsv($file, [
+        $student['number'], // 学籍番号
+        $student['password'], // パスワード
+        $student['tuitionFee'], // 学費
+        $student['year'], // 学年
+    ], escape: '\\');
+    fclose($file);
+}
+
+/**
+ * CSVから学生情報を全件取得する
+ * @return array 学生情報
+ */
+function getStudents(): array
+{
+    $students = [];
+    // 読み込み(read) モードでファイル開く
+    $file = fopen(__DIR__ . '/../students.csv', 'r');
+
+    while (!feof($file)) {
+        $line = fgetcsv($file, escape: '\\');
+        if (empty($line)) {
+            break;
+        }
+        $student = [
+            'number' => $line[0],
+            'password' => $line[1],
+            'tuitionFee' => $line[2],
+            'year' => $line[3],
+        ];
+
+        $students[] = $student;
+    }
+
+    fclose($file);
+    return $students;
+}
+
+/**
+ * 引数の学籍番号と、パスワードに一致する
+ * 学生データを連想配列で返す。
+ * 一致しない場合は null を返す
+ *
+ * @param string $studentNumber 学籍番号
+ * @param string $password パスワード
+ * @return null|array 一致したら学生情報の連想配列、一致しない場合はnull
+ */
+function login(string $studentNumber, string $password): ?array
+{
+    $students = getStudents();
+
+    foreach ($students as $student) {
+        if ($student['number'] === $studentNumber && $student['password'] === $password) {
+            return $student;
+        }
+    }
+
+    return null;
+}
